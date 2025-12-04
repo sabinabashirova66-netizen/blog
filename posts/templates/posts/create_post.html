@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Создать пост{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-center">Создать новый пост</h2>
+
+<div class="col-lg-8 mx-auto">
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          {{ form.title.label_tag }}
+          {{ form.title }}
+          {% if form.title.errors %}
+            <div class="text-danger small">{{ form.title.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.content.label_tag }}
+          {{ form.content }}
+          {% if form.content.errors %}
+            <div class="text-danger small">{{ form.content.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.image.label_tag }}
+          {{ form.image }}
+          {% if form.image.errors %}
+            <div class="text-danger small">{{ form.image.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.category.label_tag }}
+          {{ form.category }}
+          {% if form.category.errors %}
+            <div class="text-danger small">{{ form.category.errors }}</div>
+          {% endif %}
+        </div>
+
+        <!-- ТЕГИ: добавлено -->
+        <div class="mb-3">
+          {{ form.tags.label_tag }}
+          {{ form.tags }}
+          <div class="form-text">Введите теги через запятую (или пробел): django, python</div>
+          {% if form.tags.errors %}
+            <div class="text-danger small">{{ form.tags.errors }}</div>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a href="{% url 'post_list' %}" class="btn btn-secondary">Отмена</a>
+      </form>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

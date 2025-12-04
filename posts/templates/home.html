@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h1 class="mb-4 text-center">Добро пожаловать в блог!</h1>
+
+    <h3 class="mb-3">Категории</h3>
+
+    <div class="row g-3">
+        {% for cat in site_categories %}
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ cat.name }}</h5>
+                    <a href="{% url 'posts_by_category' cat.pk %}" class="btn btn-primary btn-sm mt-2">
+                        Смотреть посты
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">Категорий пока нет.</p>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

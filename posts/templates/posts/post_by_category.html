@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Категория: {{ category.name }}{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4 text-center">Категория: {{ category.name }}</h1>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+
+        {% if posts %}
+            {% for post in posts %}
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+
+                    <h3 class="card-title">{{ post.title }}</h3>
+                    <p class="text-muted">{{ post.pub_date|date:"d.m.Y H:i" }}</p>
+
+                    {% if post.image %}
+                        <img src="{{ post.image.url }}" class="img-fluid mb-3 rounded" alt="">
+                    {% endif %}
+
+                    <p>{{ post.content|truncatewords:30 }}</p>
+
+                    <a href="{% url 'post_detail' post.pk %}" class="btn btn-primary">
+                        Читать полностью
+                    </a>
+
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-center text-muted">В этой категории пока нет постов.</p>
+        {% endif %}
+
+        <div class="text-center mt-4">
+            <a href="/posts/" class="btn btn-secondary">Вернуться ко всем постам</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

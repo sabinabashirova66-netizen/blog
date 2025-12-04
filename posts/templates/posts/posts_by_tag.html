@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Посты с тегом {{ tag.name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Посты с тегом: #{{ tag.name }}</h2>
+
+    {% if posts %}
+        <ul class="list-group mt-3">
+            {% for post in posts %}
+                <li class="list-group-item">
+                    <a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Постов с этим тегом пока нет.</p>
+    {% endif %}
+</div>
+{% endblock %}
